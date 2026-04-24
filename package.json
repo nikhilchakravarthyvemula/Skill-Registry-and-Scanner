@@ -1,0 +1,22 @@
+{
+  "name": "skill-registry-and-scanner",
+  "version": "1.0.0",
+  "description": "AI Skills Registry — CLI, Marketplace, and Security Scanner",
+  "type": "module",
+  "private": true,
+  "workspaces": [
+    "cli",
+    "frontend"
+  ],
+  "scripts": {
+    "build": "npm run build:scanner && npm run build --workspaces --if-present",
+    "build:scanner": "cd scanner && make build",
+    "build:cli": "npm run build -w ai-skills-registry-cli",
+    "build:binary": "npm run build:cli && npm run build:binary -w ai-skills-registry-cli",
+    "build:frontend": "npm run build -w frontend",
+    "dev": "npm run dev -w frontend",
+    "dev:cli": "npm run dev -w ai-skills-registry-cli",
+    "test": "npm run test -w ai-skills-registry-cli",
+    "test:scanner": "cd scanner && go test ./..."
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "name": "ai-skills-registry-cli",
+  "version": "1.0.5",
+  "description": "AI Skills Registry CLI - Manage and sync AI agent skills across 45+ AI coding agents",
+  "type": "module",
+  "main": "./dist/index.js",
+  "bin": {
+    "ai-skills-registry-cli": "./dist/index.js",
+    "ai-skills": "./dist/index.js"
+  },
+  "files": [
+    "dist",
+    "bin",
+    "binaries"
+  ],
+  "pkg": {
+    "assets": [
+      "bin/**"
+    ],
+    "scripts": [
+      "dist/index.js"
+    ],
+    "outputPath": "binaries"
+  },
+  "scripts": {
+    "build": "node ./build.mjs",
+    "build:binary": "node ./build.mjs && pkg --config package.json --target node20-macos-arm64,node20-macos-x64,node20-linux-x64 dist/bundle.cjs --out-path binaries",
+    "dev": "tsx src/index.ts",
+    "prepublishOnly": "npm run build",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit"
+  },
+  "keywords": [
+    "ai",
+    "skills",
+    "cli",
+    "cursor",
+    "claude",
+    "ai-agents",
+    "coding-assistant"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Avik-creator/ai-skills-registry.git"
+  },
+  "license": "MIT",
+  "author": "Avik Mukherjee",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "devDependencies": {
+    "@types/fs-extra": "^11.0.4",
+    "@types/node": "^20.19.0",
+    "@yao-pkg/pkg": "^6.18.1",
+    "esbuild": "^0.25.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.0.0",
+    "vitest": "^3.0.0"
+  },
+  "dependencies": {
+    "@clack/prompts": "^1.1.0",
+    "axios": "^1.13.6",
+    "commander": "^14.0.3",
+    "degit": "^2.8.4",
+    "fs-extra": "^11.3.4",
+    "picocolors": "^1.1.1"
+  }
+}

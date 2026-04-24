@@ -1,0 +1,48 @@
+# dependencies
+node_modules
+
+# Bun (not used; avoid re-committing if generated locally)
+bun.lock
+bun.lockb
+
+# output
+out
+dist
+*.tgz
+scripts/skills-output.json
+
+# Go build output (bin/ binaries are tracked — do not ignore bin/)
+*.exe
+*.test
+
+# code coverage
+coverage
+*.lcov
+
+# logs
+logs
+*.log
+report.[0-9]*.[0-9]*.[0-9]*.[0-9]*.json
+
+# dotenv
+.env
+.env.development.local
+.env.test.local
+.env.production.local
+.env.local
+
+# caches
+.eslintcache
+.cache
+*.tsbuildinfo
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+cli/binaries/
+cli/dist/bundle.cjs
